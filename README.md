@@ -33,11 +33,6 @@ cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DSFML_DIR=D:/SFML-2.6.1/
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 .\build\Release\Physics3.exe --benchmark benchmark.csv
-.\build\Release\Physics3.exe --capture capture
 ```
 
 При другой установке SFML замените путь на папку с `SFMLConfig.cmake`. `--benchmark` выполняет пять прогонов по 360 измеряемых кадров на режим без отрисовки.
-
-```powershell
-ffmpeg -framerate 24 -i capture/frames/%04d.png -c:v libx264 -pix_fmt yuv420p Demo_Physics3.mp4
-```
